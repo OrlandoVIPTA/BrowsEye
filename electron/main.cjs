@@ -138,7 +138,7 @@ function startLocalServer() {
         'Accept-Ranges': 'bytes',
         'X-Content-Type-Options': 'nosniff',
         'Cache-Control': 'no-cache',
-        'Content-Security-Policy': "default-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https: http://localhost:* http://127.0.0.1:*; media-src 'self' blob: mediastream:; connect-src 'self' blob: data: https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob: https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+        'Content-Security-Policy': "default-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https: http://localhost:* http://127.0.0.1:*; media-src 'self' blob: mediastream:; connect-src 'self' blob: data: https: wss://127.51.68.120:* http://localhost:* http://127.0.0.1:*; worker-src 'self' blob: https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
       };
       if (details.size === 0) {
         response.writeHead(200, { ...baseHeaders, 'Content-Length': 0 }); response.end(); return;

@@ -24,3 +24,8 @@ StereoVisor-Player/offline-package/node-installer/
 public/vendor/xgrids/*
 !public/vendor/xgrids/README.md
 !public/vendor/xgrids/browseye-xgrids.config.example.js
+
+# Local 3Dconnexion SDK and runtime (never publish vendor files)
+public/vendor/3dconnexion/
+3DxWare_SDK*/
+3DxWare_SDK*.zip

@@ -8,6 +8,7 @@ export class Viewer{
     this.container=container;this.scene=new T.Scene();this.scene.background=new T.Color(0x17242a);
     this.renderer=new T.WebGLRenderer({antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.25;
+    this.renderer.domElement.tabIndex = 0;
     this.renderer.domElement.setAttribute('aria-label','Interaktiver 3D-Viewer');container.prepend(this.renderer.domElement);
     this.camera=new T.PerspectiveCamera(42,1,.01,1000);this.camera.position.set(12,8,12);this.camera.rotation.order='YXZ';
     this.controls=new OrbitControls(this.camera,this.renderer.domElement);this.controls.enableDamping=true;this.controls.minDistance=.05;this.controls.maxDistance=150;
@@ -41,6 +42,7 @@ export class Viewer{
     let start=0,frames=0,lastFrame=0;this.renderer.setAnimationLoop(time=>{try{
       const delta=Math.min(.1,Math.max(0,(time-lastFrame)/1000));lastFrame=time;
       if(this.navigation.mode==='orbit')this.controls.update();else this._updateFirstPerson(delta);
+      this.spaceMouseFrame?.(time);
       this.streamingSession?.update?.(this.camera,delta);
       const stereo=this._stereoParameters();
       if(this.spark&&this.current?.splat&&!this.busySpark){this.busySpark=true;this.spark.update({scene:this.scene,camera:this.camera}).catch(e=>{onError(e.message);this.spark.visible=false;}).finally(()=>this.busySpark=false);}
@@ -121,6 +123,7 @@ export class Viewer{
     this.fit();return{size:this.normalizedSize.clone(),scale:1,kind,unit};
   }
   fit(direction){
+    this.camera.up.set(0,1,0);
     const size=this.normalizedSize||new T.Vector3(10,10,10),radius=size.length()/2,center=this.sceneBounds?.getCenter(new T.Vector3())||new T.Vector3();
     const angle=Math.min(T.MathUtils.degToRad(this.camera.fov/2),Math.atan(Math.tan(T.MathUtils.degToRad(this.camera.fov/2))*this.camera.aspect));
     const distance=radius/Math.sin(angle)*1.08;this.controls.target.copy(center);const d=direction||new T.Vector3(1,.65,1.1).normalize();this.camera.position.copy(center).add(d.normalize().multiplyScalar(distance));this.camera.near=Math.max(.001,distance/10000);this.camera.far=Math.max(1000,distance*100);this.camera.updateProjectionMatrix();this.controls.update();
@@ -166,6 +169,7 @@ export class Viewer{
     // an eye-height walk camera feels like a bent horizon, so start each new
     // ground walk level while preserving the useful left/right heading.
     if(mode==='walk'&&nav.mode!=='walk'&&settings.levelHorizon!==false)nav.pitch=0;
+    this.camera.up.set(0,1,0);
     nav.mode=mode;this.controls.enabled=false;
     if(settings.reset!==false&&nav.spawn)this.camera.position.copy(nav.spawn);
     if(mode==='walk'&&!nav.collisionProvider)this._snapWalkToGround(this.camera.position);

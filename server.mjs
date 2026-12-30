@@ -27,7 +27,7 @@ export const server = http.createServer(async (req,res) => {
     // Large LCC2/COPC/3D-Tiles scenes must be read in small pieces.  A browser
     // or desktop player can now ask for a byte range instead of receiving an
     // entire multi-gigabyte asset at once.
-    const baseHeaders = {'Content-Type':mime[path.extname(file)] || 'application/octet-stream', 'Accept-Ranges':'bytes', 'X-Content-Type-Options':'nosniff', 'Cache-Control':'no-cache', 'Content-Security-Policy':"default-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https: http://localhost:* http://127.0.0.1:*; connect-src 'self' blob: data: https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob: https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"};
+    const baseHeaders = {'Content-Type':mime[path.extname(file)] || 'application/octet-stream', 'Accept-Ranges':'bytes', 'X-Content-Type-Options':'nosniff', 'Cache-Control':'no-cache', 'Content-Security-Policy':"default-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https: http://localhost:* http://127.0.0.1:*; connect-src 'self' blob: data: https: wss://127.51.68.120:* http://localhost:* http://127.0.0.1:*; worker-src 'self' blob: https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"};
     if (info.size === 0) { res.writeHead(200, {...baseHeaders, 'Content-Length': 0}); res.end(); return; }
     const range = req.headers.range;
     let start = 0, end = info.size - 1, status = 200;
