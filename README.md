@@ -24,6 +24,10 @@ Die Software lädt keine Dateien in eine Cloud hoch. Für professionelle Ausstel
 3. Für den StereoVisor unter **Perspektive** das gewünschte Ausgabeformat auswählen.
 4. Das Fenster auf den StereoVisor ziehen und **Präsentieren** wählen.
 
+## 3Dconnexion SpaceMouse (experimentell)
+
+Unter **Perspektive → 3Dconnexion → SpaceMouse verbinden** lässt sich die Kamera im Modus „Objekt erkunden“ steuern. Die lokale Erweiterung benötigt 3DxWare und ein separat bereitgestelltes SDK. [Einrichtung, Teststand und Hardwareprüfung](SPACEMOUSE.md).
+
 ## Große Streaming-Szenen und Begehung
 
 Für sehr große Villen, Yachten, Hotels und Punktwolken gibt es jetzt den Button **Streaming-Szene**. Er ist bewusst vom normalen Dateidialog getrennt: Der Direktimport bleibt für überschaubare Einzeldateien begrenzt, während eine Streaming-Szene nur die räumlich sichtbaren Detailbereiche von SSD, lokalem Server oder HTTPS nachlädt.
